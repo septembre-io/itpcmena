@@ -14,8 +14,10 @@ const REGISTRATION_NUMBER = "Gueliz 04/15";
 
 const joinLinks = [
   { key: "joinPartners", href: "/partenaires" },
-  { key: "joinInvolved", href: "https://itpcmena.org/" },
-  { key: "joinCalls", href: "https://itpcmena.org/" },
+  // Pas de page dédiée : la page Opportunités réunit appels d'offres, offres
+  // d'emploi et appels à candidatures (l'ancien lien visait l'apex itpcmena.org).
+  { key: "joinInvolved", href: "/financements" },
+  { key: "joinCalls", href: "/financements" },
 ] as const;
 
 export async function FooterV3({
