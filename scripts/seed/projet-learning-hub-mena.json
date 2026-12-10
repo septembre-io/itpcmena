@@ -1,0 +1,298 @@
+{
+  "slug": "learning-hub-mena",
+  "titles": {
+    "fr": "Learning Hub MENA",
+    "en": "Learning Hub MENA (EN)",
+    "ar": "Learning Hub MENA (AR)"
+  },
+  "content": {
+    "fr": {
+      "meta": {
+        "title": "Learning Hub MENA du Fonds mondial — ITPC MENA",
+        "description": "ITPC-MENA héberge à partir de janvier 2027 le Learning Hub régional du Fonds mondial pour le Moyen-Orient et l'Afrique du Nord. Inscription à la lettre mensuelle."
+      },
+      "shortName": "Learning Hub MENA",
+      "hero": {
+        "eyebrow": "Coopération régionale / 2027–2029",
+        "title": "Learning Hub MENA",
+        "lede": "À partir de janvier 2027, ITPC-MENA reprendra l'hébergement du Learning Hub régional du Fonds mondial pour le Moyen-Orient et l'Afrique du Nord, pour toute la durée du huitième cycle de subvention (GC8).",
+        "facts": [
+          {
+            "label": "Hébergement",
+            "value": "ITPC-MENA"
+          },
+          {
+            "label": "Cadre",
+            "value": "Fonds mondial, 8e cycle de subvention (GC8)"
+          },
+          {
+            "label": "Période",
+            "value": "2027–2029"
+          },
+          {
+            "label": "Thèmes",
+            "value": "VIH, tuberculose, paludisme"
+          }
+        ]
+      },
+      "context": {
+        "tag": "Le Hub",
+        "title": "Historique et priorités",
+        "paragraphs": [
+          "Après trois cycles durant lesquels ITPC-MENA a accueilli le Hub, MENAHRA et MENA Rosa en ont assuré la coordination au cours du septième cycle (GC7). Nous les remercions pour le travail mené avec les réseaux de la région et souhaitons poursuivre cette collaboration.",
+          "Dès janvier, nous inviterons les organisations engagées dans la lutte contre le VIH, la tuberculose et le paludisme à définir ensemble les priorités du Hub. Comment intervenir dans les arbitrages budgétaires nationaux ? Comment obtenir que les ruptures de stock documentées par les communautés soient prises en compte lors des prochains achats ?"
+        ]
+      },
+      "targets": {
+        "tag": "",
+        "items": []
+      },
+      "approach": {
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "steps": [],
+        "pillars": []
+      },
+      "governance": {
+        "tag": "",
+        "title": "",
+        "paragraphs": []
+      },
+      "milestones": {
+        "tag": "",
+        "title": "",
+        "items": []
+      },
+      "productions": {
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "items": []
+      },
+      "learnings": {
+        "tag": "",
+        "title": "",
+        "source": "",
+        "items": []
+      },
+      "partners": {
+        "tag": "",
+        "items": []
+      },
+      "contact": {
+        "title": "Une question sur le Learning Hub ?",
+        "body": "Pour participer à la définition des priorités du Hub ou pour toute question, écrivez-nous à contact@itpcmena.org.",
+        "cta": "Nous écrire",
+        "href": "mailto:contact@itpcmena.org?subject=Learning%20Hub%20MENA",
+        "injectionPrompt": "",
+        "injectionLink": "",
+        "injectionHref": ""
+      },
+      "subscribe": {
+        "list": "learning-hub",
+        "tag": "Lettre mensuelle",
+        "title": "Recevoir la lettre du Learning Hub",
+        "body": "Le Learning Hub MENA lancera en janvier sa propre lettre mensuelle. Vous y trouverez les consultations régionales, les appels à participation et les ressources proposées par les réseaux.",
+        "placeholder": "Votre adresse e-mail",
+        "cta": "Je m'inscris",
+        "consent": "En vous inscrivant, vous acceptez de recevoir la lettre mensuelle du Learning Hub MENA. Un e-mail vous sera envoyé pour confirmer votre inscription. Vous pourrez vous désinscrire à tout moment.",
+        "success": "Merci ! Un e-mail de confirmation vient de vous être envoyé.",
+        "error": "L'inscription n'a pas pu être enregistrée. Vérifiez votre adresse ou réessayez dans quelques minutes.",
+        "confirmed": "Merci, votre inscription est confirmée. Vous recevrez la prochaine lettre du Learning Hub MENA."
+      }
+    },
+    "en": {
+      "meta": {
+        "title": "MENA Learning Hub of the Global Fund — ITPC MENA",
+        "description": "From January 2027, ITPC-MENA hosts the Global Fund's regional Learning Hub for the Middle East and North Africa. Sign up for its monthly newsletter."
+      },
+      "shortName": "MENA Learning Hub",
+      "hero": {
+        "eyebrow": "Regional cooperation / 2027–2029",
+        "title": "MENA Learning Hub",
+        "lede": "From January 2027, ITPC-MENA will once again host the Global Fund's regional Learning Hub for the Middle East and North Africa, for the entire eighth grant cycle (GC8).",
+        "facts": [
+          {
+            "label": "Host",
+            "value": "ITPC-MENA"
+          },
+          {
+            "label": "Framework",
+            "value": "Global Fund, eighth grant cycle (GC8)"
+          },
+          {
+            "label": "Period",
+            "value": "2027–2029"
+          },
+          {
+            "label": "Focus",
+            "value": "HIV, tuberculosis, malaria"
+          }
+        ]
+      },
+      "context": {
+        "tag": "The Hub",
+        "title": "Background and priorities",
+        "paragraphs": [
+          "After three cycles during which ITPC-MENA hosted the Hub, MENAHRA and MENA Rosa coordinated it during the seventh cycle (GC7). We thank them for their work with the region's networks and look forward to continuing this collaboration.",
+          "From January, we will invite organisations working on HIV, tuberculosis and malaria to set the Hub's priorities together. How can we weigh in on national budget decisions? How can we make sure that stock-outs documented by communities are taken into account in future procurement?"
+        ]
+      },
+      "targets": {
+        "tag": "",
+        "items": []
+      },
+      "approach": {
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "steps": [],
+        "pillars": []
+      },
+      "governance": {
+        "tag": "",
+        "title": "",
+        "paragraphs": []
+      },
+      "milestones": {
+        "tag": "",
+        "title": "",
+        "items": []
+      },
+      "productions": {
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "items": []
+      },
+      "learnings": {
+        "tag": "",
+        "title": "",
+        "source": "",
+        "items": []
+      },
+      "partners": {
+        "tag": "",
+        "items": []
+      },
+      "contact": {
+        "title": "A question about the Learning Hub?",
+        "body": "To take part in setting the Hub's priorities, or for any question, write to us at contact@itpcmena.org.",
+        "cta": "Write to us",
+        "href": "mailto:contact@itpcmena.org?subject=Learning%20Hub%20MENA",
+        "injectionPrompt": "",
+        "injectionLink": "",
+        "injectionHref": ""
+      },
+      "subscribe": {
+        "list": "learning-hub",
+        "tag": "Monthly newsletter",
+        "title": "Get the Learning Hub newsletter",
+        "body": "The MENA Learning Hub will launch its own monthly newsletter in January. It will feature regional consultations, calls for participation and resources shared by the networks.",
+        "placeholder": "Your email address",
+        "cta": "Subscribe",
+        "consent": "By subscribing, you agree to receive the MENA Learning Hub monthly newsletter. We will send you an email to confirm your subscription. You can unsubscribe at any time.",
+        "success": "Thank you! We have just sent you a confirmation email.",
+        "error": "Your subscription could not be saved. Please check your address or try again in a few minutes.",
+        "confirmed": "Thank you, your subscription is confirmed. You will receive the next MENA Learning Hub newsletter."
+      }
+    },
+    "ar": {
+      "meta": {
+        "title": "مركز التعلّم الإقليمي للصندوق العالمي — ITPC MENA",
+        "description": "تستضيف ITPC-MENA اعتبارًا من يناير/كانون الثاني 2027 مركز التعلّم الإقليمي للصندوق العالمي لمنطقة الشرق الأوسط وشمال أفريقيا. اشتركوا في نشرته الشهرية."
+      },
+      "shortName": "مركز التعلّم الإقليمي",
+      "hero": {
+        "eyebrow": "التعاون الإقليمي / 2027-2029",
+        "title": "مركز التعلّم الإقليمي لمنطقة الشرق الأوسط وشمال أفريقيا",
+        "lede": "اعتبارًا من يناير/كانون الثاني 2027، تستأنف ITPC-MENA استضافة مركز التعلّم الإقليمي التابع للصندوق العالمي لمنطقة الشرق الأوسط وشمال أفريقيا، طوال مدة دورة المنح الثامنة (GC8).",
+        "facts": [
+          {
+            "label": "الاستضافة",
+            "value": "ITPC-MENA"
+          },
+          {
+            "label": "الإطار",
+            "value": "الصندوق العالمي، دورة المنح الثامنة (GC8)"
+          },
+          {
+            "label": "الفترة",
+            "value": "2027-2029"
+          },
+          {
+            "label": "المجالات",
+            "value": "فيروس نقص المناعة البشرية، السل، الملاريا"
+          }
+        ]
+      },
+      "context": {
+        "tag": "المركز",
+        "title": "الخلفية والأولويات",
+        "paragraphs": [
+          "بعد ثلاث دورات استضافت خلالها ITPC-MENA المركز، تولّت MENAHRA وMENA Rosa تنسيقه خلال دورة المنح السابعة (GC7). نشكرهما على العمل الذي أُنجز مع شبكات المنطقة، ونتطلّع إلى مواصلة هذا التعاون.",
+          "ابتداءً من يناير/كانون الثاني، سندعو المنظمات العاملة في مكافحة فيروس نقص المناعة البشرية والسل والملاريا إلى تحديد أولويات المركز معًا. كيف يمكن التأثير في قرارات توزيع الموازنات الوطنية؟ وكيف نضمن أن تؤخذ حالات نفاد المخزون التي توثّقها المجتمعات بعين الاعتبار في عمليات الشراء المقبلة؟"
+        ]
+      },
+      "targets": {
+        "tag": "",
+        "items": []
+      },
+      "approach": {
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "steps": [],
+        "pillars": []
+      },
+      "governance": {
+        "tag": "",
+        "title": "",
+        "paragraphs": []
+      },
+      "milestones": {
+        "tag": "",
+        "title": "",
+        "items": []
+      },
+      "productions": {
+        "tag": "",
+        "title": "",
+        "intro": "",
+        "items": []
+      },
+      "learnings": {
+        "tag": "",
+        "title": "",
+        "source": "",
+        "items": []
+      },
+      "partners": {
+        "tag": "",
+        "items": []
+      },
+      "contact": {
+        "title": "سؤال حول مركز التعلّم الإقليمي؟",
+        "body": "للمشاركة في تحديد أولويات المركز أو لأي سؤال، راسلونا على العنوان contact@itpcmena.org.",
+        "cta": "راسلونا",
+        "href": "mailto:contact@itpcmena.org?subject=Learning%20Hub%20MENA",
+        "injectionPrompt": "",
+        "injectionLink": "",
+        "injectionHref": ""
+      },
+      "subscribe": {
+        "list": "learning-hub",
+        "tag": "النشرة الشهرية",
+        "title": "تلقَّ النشرة الشهرية لمركز التعلّم",
+        "body": "سيُطلق مركز التعلّم الإقليمي نشرته الشهرية الخاصة في يناير/كانون الثاني. ستجدون فيها المشاورات الإقليمية، والدعوات إلى المشاركة، والموارد التي تقترحها الشبكات.",
+        "placeholder": "بريدك الإلكتروني",
+        "cta": "اشترك",
+        "consent": "باشتراكك، توافق على تلقّي النشرة الشهرية لمركز التعلّم الإقليمي. سنرسل إليك رسالة إلكترونية لتأكيد اشتراكك، ويمكنك إلغاء الاشتراك في أي وقت.",
+        "success": "شكرًا! أرسلنا إليك للتوّ رسالة لتأكيد اشتراكك.",
+        "error": "تعذّر تسجيل اشتراكك. يُرجى التحقق من عنوانك أو المحاولة مجددًا بعد بضع دقائق.",
+        "confirmed": "شكرًا، تم تأكيد اشتراكك. ستصلك النشرة القادمة لمركز التعلّم الإقليمي."
+      }
+    }
+  }
+}

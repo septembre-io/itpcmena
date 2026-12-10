@@ -13,7 +13,7 @@ import type {
   Accent,
   Locale,
   ProductionStatus,
-  ProjetContent,
+  ProjetFallback,
 } from "@/lib/projet";
 
 type T = Record<Locale, string>;
@@ -566,7 +566,7 @@ export const LANCER: LancerPage = {
 };
 
 /** Contenu de repli pour une langue, au format attendu par la page projet. */
-export function lancerContent(loc: Locale): ProjetContent {
+export function lancerContent(loc: Locale): ProjetFallback {
   const d = LANCER;
   const t = (v: T) => v[loc];
   const block = (b: Block) => ({ title: t(b.title), body: t(b.body) });

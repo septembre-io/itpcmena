@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import type { NewsletterList } from "@/lib/newsletterLists";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -24,19 +25,37 @@ const MESSAGES: Record<string, { success: string; error: string }> = {
  * Formulaire newsletter — poste vers /api/newsletter (route serveur qui parle à
  * Brevo). La `locale` est transmise pour être enregistrée comme contexte de
  * langue du contact côté Brevo.
+ *
+ * Options (pages projet, ex. Learning Hub MENA) : `list` choisit la liste du site
+ * (défaut « newsletter »), `messages` remplace les textes de retour, `consent`
+ * ajoute une mention sous le champ, `align="start"` cale le bloc à gauche
+ * (à droite en arabe) au lieu de le centrer.
  */
 export function NewsletterForm({
   locale,
   placeholder,
   cta,
+  list,
+  messages,
+  consent,
+  align = "center",
 }: {
   locale: string;
   placeholder: string;
   cta: string;
+  list?: NewsletterList;
+  messages?: { success?: string; error?: string };
+  consent?: string;
+  align?: "center" | "start";
 }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
-  const m = MESSAGES[locale] ?? MESSAGES.fr;
+  const base = MESSAGES[locale] ?? MESSAGES.fr;
+  const m = {
+    success: messages?.success || base.success,
+    error: messages?.error || base.error,
+  };
+  const centered = align === "center";
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,7 +70,7 @@ export function NewsletterForm({
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, locale, website }),
+        body: JSON.stringify({ email, locale, website, list }),
       });
       setStatus(res.ok ? "success" : "error");
       if (res.ok) setEmail("");
@@ -63,7 +82,8 @@ export function NewsletterForm({
   if (status === "success") {
     return (
       <p
-        className="mx-auto mt-8 max-w-md text-sm font-semibold text-teal"
+        role="status"
+        className={`mt-8 max-w-md text-sm font-semibold text-teal ${centered ? "mx-auto" : ""}`}
         dir={locale === "ar" ? "rtl" : undefined}
       >
         {m.success}
@@ -74,7 +94,7 @@ export function NewsletterForm({
   return (
     <form
       onSubmit={onSubmit}
-      className="mx-auto mt-8 flex max-w-md flex-wrap items-center justify-center gap-2"
+      className={`mt-8 flex max-w-md flex-wrap items-center gap-2 ${centered ? "mx-auto justify-center" : "justify-start"}`}
     >
       {/* Honeypot anti-bot : hors écran, ignoré des humains, rempli par les bots. */}
       <input
@@ -101,8 +121,13 @@ export function NewsletterForm({
       >
         {cta}
       </button>
+      {consent && (
+        <p className="w-full text-xs leading-relaxed text-ink/55">{consent}</p>
+      )}
       {status === "error" && (
-        <p className="w-full text-sm font-medium text-red">{m.error}</p>
+        <p role="alert" className="w-full text-sm font-medium text-red">
+          {m.error}
+        </p>
       )}
     </form>
   );

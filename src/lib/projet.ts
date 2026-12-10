@@ -13,6 +13,7 @@
 
 import { wpFetch } from "./wordpress";
 import { lancerContent } from "@/data/lancer";
+import { learningHubContent } from "@/data/learning-hub-mena";
 
 export type Locale = "fr" | "en" | "ar";
 export type Accent = "red" | "amber" | "teal";
@@ -81,7 +82,29 @@ export interface ProjetContent {
     injectionLink: string;
     injectionHref: string;
   };
+  /**
+   * Formulaire d'inscription à une lettre (bloc facultatif, ancre #inscription).
+   * `list` : liste du site (src/lib/newsletterLists.ts) ; toute autre valeur
+   * (vide, « aucune ») masque le bloc. `confirmed` : message affiché au retour du
+   * lien de confirmation (double opt-in, ancre #inscription-confirmee).
+   */
+  subscribe: {
+    list: string;
+    tag: string;
+    title: string;
+    body: string;
+    placeholder: string;
+    cta: string;
+    consent: string;
+    success: string;
+    error: string;
+    confirmed: string;
+  };
 }
+
+/** Contenu de repli d'un projet : le bloc d'inscription y est facultatif. */
+export type ProjetFallback = Omit<ProjetContent, "subscribe"> &
+  Partial<Pick<ProjetContent, "subscribe">>;
 
 export const asLocale = (l: string): Locale =>
   l === "en" || l === "ar" ? l : "fr";
@@ -96,6 +119,9 @@ export const PROJET_UI: Record<
     done: string;
     upcoming: string;
     open: string;
+    /** Libellés par défaut du formulaire d'inscription. */
+    email: string;
+    subscribe: string;
     status: Record<ProductionStatus, string>;
   }
 > = {
@@ -106,6 +132,8 @@ export const PROJET_UI: Record<
     done: "réalisé",
     upcoming: "à venir",
     open: "Consulter",
+    email: "Votre adresse e-mail",
+    subscribe: "Je m'inscris",
     status: {
       available: "Disponible",
       finalising: "En finalisation",
@@ -121,6 +149,8 @@ export const PROJET_UI: Record<
     done: "done",
     upcoming: "upcoming",
     open: "Open",
+    email: "Your email address",
+    subscribe: "Subscribe",
     status: {
       available: "Available",
       finalising: "Being finalised",
@@ -136,6 +166,8 @@ export const PROJET_UI: Record<
     done: "مُنجز",
     upcoming: "قادم",
     open: "عرض",
+    email: "بريدك الإلكتروني",
+    subscribe: "اشترك",
     status: {
       available: "متاح",
       finalising: "قيد الإنهاء",
@@ -167,11 +199,24 @@ const EMPTY: ProjetContent = {
     injectionLink: "",
     injectionHref: "",
   },
+  subscribe: {
+    list: "",
+    tag: "",
+    title: "",
+    body: "",
+    placeholder: "",
+    cta: "",
+    consent: "",
+    success: "",
+    error: "",
+    confirmed: "",
+  },
 };
 
 /** Projets dotés d'un contenu de repli dans le code. */
-const FALLBACKS: Record<string, (loc: Locale) => ProjetContent> = {
+const FALLBACKS: Record<string, (loc: Locale) => ProjetFallback> = {
   lancer: lancerContent,
+  "learning-hub-mena": learningHubContent,
 };
 
 export const isProjetSlug = (s: string) => /^[a-z0-9-]{1,80}$/.test(s);
@@ -210,7 +255,9 @@ export async function getProjet(
 ): Promise<ProjetContent | null> {
   if (!isProjetSlug(slug)) return null;
   const loc = asLocale(locale);
-  const fallback = FALLBACKS[slug]?.(loc) ?? EMPTY;
+  // EMPTY d'abord : le repli prend la forme complète (blocs facultatifs compris),
+  // sans quoi merge() ignorerait les champs WP absents du repli.
+  const fallback = merge(EMPTY, FALLBACKS[slug]?.(loc) ?? null);
 
   let wp: unknown = null;
   try {

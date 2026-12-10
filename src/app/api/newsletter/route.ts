@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { subscribeToBrevo } from "@/lib/brevo";
+import { subscribeToList } from "@/lib/brevo";
+import { isNewsletterList, type NewsletterList } from "@/lib/newsletterLists";
 import { rateLimit } from "@/lib/rateLimit";
 import type { PostLang } from "@/lib/wordpress";
 
@@ -33,10 +34,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
   }
 
-  const { email, locale, website } = (body ?? {}) as {
+  const { email, locale, website, list } = (body ?? {}) as {
     email?: string;
     locale?: string;
     website?: string;
+    list?: string;
   };
 
   // 2. honeypot : ce champ caché n'est rempli que par les bots. On renvoie un
@@ -50,11 +52,16 @@ export async function POST(request: Request) {
     ? (locale as PostLang)
     : "fr";
 
-  if (!EMAIL_RE.test(cleanEmail)) {
+  // Liste visée : « newsletter » par défaut (formulaire de l'accueil) ;
+  // une valeur inconnue est refusée plutôt que redirigée vers une autre liste.
+  const target: NewsletterList | null =
+    list === undefined ? "newsletter" : isNewsletterList(list) ? list : null;
+
+  if (!EMAIL_RE.test(cleanEmail) || !target) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 422 });
   }
 
-  const result = await subscribeToBrevo(cleanEmail, lang);
+  const result = await subscribeToList(cleanEmail, lang, target);
   if (result.ok) return NextResponse.json({ ok: true });
 
   // config manquante → 500 (côté nous) ; erreur renvoyée par Brevo → 502

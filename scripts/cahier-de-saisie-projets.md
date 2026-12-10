@@ -38,6 +38,25 @@ site : on saisit seulement le texte.
 | Enseignements | Liste titrée, avec la source | Cinq au plus |
 | Partenaires | Noms dans des cartouches | Huit au plus, sans logo. Ne citer une association qu'avec son accord |
 | Contact | Encadré final | Le lien du bouton peut être une adresse web ou « mailto:contact@itpcmena.org ». La ligne d'orientation (ex. « Vous cherchez où recevoir l'injection ? Consultez l'ALCS ») s'affiche si ses trois champs sont remplis |
+| Inscription | Encadré blanc avant le Contact, avec un champ e-mail | Voir ci-dessous. Masqué si « Lettre proposée » vaut « Pas de formulaire » |
+
+## Inscription
+
+Le formulaire inscrit la personne à une lettre Brevo. Le choix de la lettre se fait
+dans **Lettre proposée** ; « Par défaut du site » reprend le réglage prévu dans le
+code (sur la page Learning Hub MENA : la lettre du Learning Hub).
+
+- **Lettre du Learning Hub MENA :** inscription en deux temps. La personne reçoit
+  un e-mail de confirmation et n'est ajoutée à la liste qu'après avoir cliqué. Elle
+  revient alors sur la page, où s'affiche le « Message au retour du lien de
+  confirmation ».
+- **Mention sous le champ :** dire ce que la personne recevra, qu'un e-mail de
+  confirmation lui sera envoyé et qu'elle peut se désinscrire à tout moment.
+- Le lien direct vers le formulaire se termine par `#inscription`
+  (ex. `/fr/programmes/learning-hub-mena#inscription`), à utiliser dans les lettres
+  et sur les réseaux.
+- **Arabe :** écrire les périodes avec un trait d'union simple (`2027-2029`) ; avec
+  un tiret long, les deux années s'affichent dans le mauvais ordre.
 
 ## Productions
 

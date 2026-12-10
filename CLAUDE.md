@@ -288,3 +288,27 @@ est un reliquat sans effet).
   Simulations écartées (A avec filet, tribunes en clair) :
   `ITPC/Site-itpcmena/travail/lancer-apercu/`.
 - Menu et cartes « Notre travail » non modifiés : l'accueil est le seul lien entrant.
+
+## Page Learning Hub MENA et listes d'inscription (10/12/2026)
+
+- Deuxième page projet : `/{locale}/programmes/learning-hub-mena`. Repli
+  `src/data/learning-hub-mena.ts` (texte FR de l'article 02 de la lettre n° 0 ;
+  EN et AR = propositions non validées), registre `FALLBACKS` de `src/lib/projet.ts`.
+  Préremplissage : `node --experimental-strip-types scripts/projet-seed-json.mjs
+  learning-hub-mena` → `scripts/seed/projet-learning-hub-mena.json`, puis
+  `seed-projet.php` (slugs `learning-hub-mena`, `-en`, `-ar`).
+- Bloc facultatif **Inscription** du modèle projet (mu-plugin `itpc-projets.php`
+  1.1.0, onglet « Inscription » ; clé `subscribe` de `ProjetContent`), rendu avant
+  le Contact, ancre `#inscription`. `getProjet()` fusionne désormais `EMPTY` puis le
+  repli puis WP, pour qu'un bloc absent du repli (LANCER) reste éditable dans WP.
+- Listes du site : `src/lib/newsletterLists.ts` (`newsletter`, `learning-hub`) ;
+  correspondance Brevo dans `src/lib/brevo.ts` (`subscribeToList`). `/api/newsletter`
+  accepte `list` (défaut `newsletter`, valeur inconnue → 422).
+  `learning-hub` est en **double opt-in** (`POST /v3/contacts/doubleOptinConfirmation`),
+  retour sur `…/learning-hub-mena#inscription-confirmee` (message affiché en CSS
+  `:target`, page restée statique). Variables : `BREVO_LIST_ID_LEARNING_HUB`,
+  `BREVO_DOI_TEMPLATE_LEARNING_HUB` (« 41 » ou « fr:41,en:42,ar:43 » ; modèle
+  transactionnel actif, étiquette `optin`, bouton vers `{{ params.DOIurl }}`).
+  Sans modèle : erreur `config`, jamais d'inscription sans confirmation.
+- Arabe : périodes avec trait d'union simple (`2027-2029`), le tiret demi-cadratin
+  inverse les années à l'affichage RTL.

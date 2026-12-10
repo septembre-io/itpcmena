@@ -5,6 +5,8 @@ import { NavbarV3 } from "@/components/v3/layout/Navbar";
 import { FooterV3 } from "@/components/v3/layout/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { RadiantMesh, RevealWrapper } from "@/components/ui";
+import { NewsletterForm } from "@/components/v3/sections/NewsletterForm";
+import { isNewsletterList } from "@/lib/newsletterLists";
 import { getMenu, getHeaderMenu, getFooterFallback } from "@/lib/menu";
 import { pageMetadata, breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import {
@@ -21,6 +23,8 @@ import {
 // stats à filet, cartes blanches, bloc sombre arrondi, CTA sur RadiantMesh).
 // Contenu : WordPress (mu-plugin scripts/itpc-projets.php) fusionné avec le
 // repli du code (src/lib/projet.ts). Un bloc sans contenu n'est pas affiché.
+// Bloc « Inscription » facultatif (#inscription) : formulaire vers une liste
+// Brevo du site, ex. la lettre du Learning Hub MENA en double opt-in.
 // Typo : sans partout (le serif Newsreader reste aux tribunes) ; en arabe, ni
 // capitales ni interlettrage (ils cassent la liaison des lettres).
 // ───────────────────────────────────────────────────────────────────────────
@@ -79,7 +83,8 @@ export default async function ProjetPage({ params }: Params) {
   const arrow = rtl ? "←" : "→";
   const name = p.shortName || p.hero.eyebrow || p.hero.title;
   const lastStep = p.approach.steps.length - 1;
-  const { context, targets, approach, governance, milestones, productions, learnings, partners, contact } = p;
+  const { context, targets, approach, governance, milestones, productions, learnings, partners, contact, subscribe } = p;
+  const subscribeList = isNewsletterList(subscribe.list) ? subscribe.list : null;
 
   return (
     <div className="bg-cream text-ink">
@@ -323,6 +328,41 @@ export default async function ProjetPage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+            </RevealWrapper>
+          </section>
+        )}
+
+        {/* ── INSCRIPTION (lettre d'information, #inscription) ── */}
+        {subscribeList && subscribe.title && (
+          <section id="inscription" className="scroll-mt-28 px-4 py-16">
+            <RevealWrapper className="mx-auto grid max-w-6xl gap-8 rounded-5xl bg-white px-6 py-12 shadow-sm ring-1 ring-black/5 md:grid-cols-2 md:items-center md:gap-14 md:px-14 md:py-14">
+              <div>
+                {subscribe.tag && <p className={`text-teal ${eyebrow}`}>{subscribe.tag}</p>}
+                <h2 className={`mt-3 text-3xl font-extrabold leading-tight md:text-4xl ${tight}`}>{subscribe.title}</h2>
+                {subscribe.body && <p className="mt-4 text-base leading-relaxed text-ink/65">{subscribe.body}</p>}
+              </div>
+              <div>
+                {/* Retour du lien de confirmation (double opt-in) : visible seulement
+                    quand l'adresse se termine par #inscription-confirmee. */}
+                {subscribe.confirmed && (
+                  <p
+                    id="inscription-confirmee"
+                    role="status"
+                    className="mb-2 hidden scroll-mt-28 rounded-2xl bg-teal/10 px-5 py-4 text-sm font-semibold text-teal target:block"
+                  >
+                    {subscribe.confirmed}
+                  </p>
+                )}
+                <NewsletterForm
+                  locale={loc}
+                  list={subscribeList}
+                  placeholder={subscribe.placeholder || ui.email}
+                  cta={subscribe.cta || ui.subscribe}
+                  messages={{ success: subscribe.success, error: subscribe.error }}
+                  consent={subscribe.consent}
+                  align="start"
+                />
+              </div>
             </RevealWrapper>
           </section>
         )}

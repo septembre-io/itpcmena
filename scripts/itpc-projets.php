@@ -3,7 +3,7 @@
  * Plugin Name: ITPC — Pages projet
  * Description: Modèle « Page projet (site) », champs ACF déclarés en code et
  *              endpoints REST lus par le front Next.js (/{langue}/programmes/{slug}).
- * Version: 1.0.0
+ * Version: 1.1.0
  *
  * Routes :
  *   GET /wp-json/itpc/v1/projet?slug=lancer&lang=fr|en|ar  → contenu d'une page projet
@@ -19,6 +19,9 @@
  * - Champ vide = le front garde son texte de repli (src/data/lancer.ts pour
  *   L.A.N.C.E.R.) : la page ne casse jamais.
  * - Préremplissage : scripts/seed-projet.php (WP-CLI).
+ * - 1.1.0 : onglet « Inscription » (formulaire vers une lettre Brevo, ex. Learning
+ *   Hub MENA en double opt-in). La liste se choisit parmi celles que le site
+ *   connaît (src/lib/newsletterLists.ts) ; les identifiants Brevo restent côté front.
  *
  * Déploiement : wp-content/mu-plugins/, puis recharger PHP-FPM (OPcache).
  */
@@ -45,6 +48,16 @@ function itpc_projet_slots() {
 
 function itpc_projet_accents() {
     return ['red' => 'Rouge', 'amber' => 'Ambre', 'teal' => 'Vert'];
+}
+
+/** Listes d'inscription connues du front (src/lib/newsletterLists.ts). */
+function itpc_projet_listes() {
+    return [
+        'defaut'       => 'Par défaut du site',
+        'learning-hub' => 'Lettre du Learning Hub MENA (double opt-in)',
+        'newsletter'   => 'Lettre d’information d’ITPC-MENA',
+        'aucune'       => 'Pas de formulaire',
+    ];
 }
 
 function itpc_projet_statuts() {
@@ -187,6 +200,23 @@ function itpc_projet_fields() {
     $add('orientation_question', 'Ligne d’orientation : question', 'text', ['instructions' => 'Ex. « Vous cherchez où recevoir l’injection ? »']);
     $add('orientation_lien_texte', 'Ligne d’orientation : texte du lien', 'text', $half);
     $add('orientation_lien', 'Ligne d’orientation : lien', 'url', $half);
+
+    $tab('Inscription');
+    $add('inscription_liste', 'Lettre proposée', 'select', [
+        'choices'       => itpc_projet_listes(),
+        'default_value' => 'defaut',
+        'allow_null'    => 0,
+        'instructions'  => 'Formulaire d’inscription affiché avant le bloc Contact (ancre #inscription). « Pas de formulaire » le masque.',
+    ]);
+    $add('inscription_surtitre', 'Surtitre', 'text', $half);
+    $add('inscription_titre', 'Titre', 'text', $half);
+    $add('inscription_texte', 'Texte', 'textarea', $area(3));
+    $add('inscription_champ', 'Texte du champ e-mail', 'text', $half + ['instructions' => 'Ex. « Votre adresse e-mail ».']);
+    $add('inscription_bouton', 'Texte du bouton', 'text', $half);
+    $add('inscription_mention', 'Mention sous le champ', 'textarea', $area(3, 'Consentement : ce que la personne recevra, la confirmation par e-mail, la désinscription.'));
+    $add('inscription_succes', 'Message après envoi', 'text', $half);
+    $add('inscription_erreur', 'Message d’erreur', 'text', $half);
+    $add('inscription_confirmee', 'Message au retour du lien de confirmation', 'text', ['instructions' => 'Affiché quand la personne revient sur la page après avoir confirmé son inscription.']);
 
     return $f;
 }
@@ -336,6 +366,18 @@ function itpc_projet_payload($id) {
             'injectionPrompt' => $g('orientation_question'),
             'injectionLink'   => $g('orientation_lien_texte'),
             'injectionHref'   => $g('orientation_lien'),
+        ],
+        'subscribe' => [
+            'list'        => $g('inscription_liste') === 'defaut' ? '' : $g('inscription_liste'),
+            'tag'         => $g('inscription_surtitre'),
+            'title'       => $g('inscription_titre'),
+            'body'        => $g('inscription_texte'),
+            'placeholder' => $g('inscription_champ'),
+            'cta'         => $g('inscription_bouton'),
+            'consent'     => $g('inscription_mention'),
+            'success'     => $g('inscription_succes'),
+            'error'       => $g('inscription_erreur'),
+            'confirmed'   => $g('inscription_confirmee'),
         ],
     ];
 }
@@ -517,6 +559,18 @@ function itpc_projet_values_from_payload(array $p) {
     $v['orientation_question']   = $str($ct['injectionPrompt'] ?? '');
     $v['orientation_lien_texte'] = $str($ct['injectionLink'] ?? '');
     $v['orientation_lien']       = $str($ct['injectionHref'] ?? '');
+
+    $in = $sec('subscribe');
+    $v['inscription_liste']     = $str($in['list'] ?? '');
+    $v['inscription_surtitre']  = $str($in['tag'] ?? '');
+    $v['inscription_titre']     = $str($in['title'] ?? '');
+    $v['inscription_texte']     = $str($in['body'] ?? '');
+    $v['inscription_champ']     = $str($in['placeholder'] ?? '');
+    $v['inscription_bouton']    = $str($in['cta'] ?? '');
+    $v['inscription_mention']   = $str($in['consent'] ?? '');
+    $v['inscription_succes']    = $str($in['success'] ?? '');
+    $v['inscription_erreur']    = $str($in['error'] ?? '');
+    $v['inscription_confirmee'] = $str($in['confirmed'] ?? '');
 
     return $v;
 }
