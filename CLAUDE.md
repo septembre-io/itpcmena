@@ -5,11 +5,11 @@ Design de référence : `index-v7-radiant.html` dans le dossier `claude/Projects
 
 ## Stack
 
-- **Next.js 15** — App Router, TypeScript
+- **Next.js 16** (16.4.6, Turbopack) — App Router, TypeScript
 - **Tailwind CSS v4**
 - **next-intl** — i18n FR/EN/AR avec support RTL
 - **WordPress REST API** — source de données (posts, médias)
-- **next/font** — Plus Jakarta Sans self-hosted
+- **next/font/local** — Plus Jakarta Sans et Newsreader auto-hébergées dans `src/fonts/` (aucun appel à Google Fonts au build, voir `src/fonts/README.md`)
 - **next/image** — optimisation images depuis `itpcmena.org` et `i0.wp.com`
 
 ## Design system
@@ -96,7 +96,10 @@ Deux sources distinctes, à ne pas confondre :
 Pour modifier une traduction du footer : éditer la clé correspondante dans
 `messages/en.json` / `messages/ar.json` (source FR : `messages/fr.json`).
 Clés : `description`, `nav`, `join`, `joinPartners`, `joinInvolved`, `joinCalls`,
-`contact`, `contactPrompt`, `rights` (l'année du © est calculée dans le code), `location`.
+`contact`, `contactPrompt`, `address` (adresse postale, colonne Contact), `registration`
+(ICU, `{number}` = `REGISTRATION_NUMBER` dans `Footer.tsx`, « Gueliz 04/15 »), `rights`
+(l'année du © est calculée dans le code), `location`. L'adresse figure aussi dans
+`organizationSchema()` (`src/lib/seo.ts`). Adresse arabe : proposition non validée (19/11/2026).
 
 Les traductions du bloc marque + « Nous rejoindre » sont **validées par le client
 (juillet 2026)** : description trilingue (« La Coalition Internationale pour la
@@ -204,3 +207,84 @@ Mise en place Dropbox, format du catalogue et gestion courante : `docs/bibliothe
 Header : 8 entrées depuis l'ajout de « Bibliothèque », la navigation desktop ne
 s'affiche qu'à partir de `xl` (1280 px) ; en dessous, menu burger. Avant, elle
 démarrait à `md` et les libellés se chevauchaient entre 768 et ~1200 px.
+
+## Redirections des anciennes adresses WordPress
+
+Trois étages, dans l'ordre où Next les applique :
+
+1. **`next.config.ts` → `redirects()`** : domaine canonique (règle provisoire),
+   puis `legacyRedirects` (anciennes accueils `/language/en|ar` → `/en|ar` ;
+   archives de catégories, étiquettes, auteurs, dates, pagination → rubrique
+   équivalente via `ARCHIVE_FAMILIES`, sinon `/{langue}/actualites`), puis la
+   table `src/redirects.data.json` (articles et pages de l'inventaire WP,
+   générée par `scripts/gen-redirects.mjs` ; cibles dédiées des pages dans
+   `PAGE_TARGETS`, slugs nettoyés par `cleanSlug`). Les adresses portant le
+   paramètre de spam `ertthndxbcvs` sont exclues (`missing`) et restent en 404.
+2. **`src/proxy.ts` → `resolveLegacyArticle()`** (`src/lib/legacyRedirect.ts`) :
+   ancienne adresse d'article absente de la table (`/slug`, `/language/en/slug`,
+   page de pièce jointe `/article/piece-jointe`) → recherche du slug dans WP,
+   301 vers `/{langue}/actualites/{slug}`. Cache mémoire (24 h trouvé, 1 h
+   absent), 60 recherches/min au plus, puis routage i18n normal (404).
+3. Anciens documents (`/wp-content/uploads`, `/IMG`) : `src/app/wp-content/`.
+
+Origine : rapport « Erreur serveur (5xx) » de la Search Console du 13/11/2026
+(`ITPC/Site-itpcmena/itpcmena.org-Coverage-Drilldown-2026-11-13/`).
+Liens e-mail saisis sans `mailto:` : corrigés au rendu par `fixBareEmailLinks`
+(`src/lib/content.ts`).
+
+## Mesure d'audience (Umami, atom.septembre.io)
+
+- Script chargé dans `src/app/layout.tsx` si `NEXT_PUBLIC_UMAMI_WEBSITE_ID` est défini, limité aux
+  domaines de production (`data-domains`), précédé du filtre `src/lib/umamiFilter.ts`
+  (`data-before-send="umamiAvantEnvoi"`).
+- Filtre (depuis le 13/11/2026) : rien n'est envoyé par un navigateur automatisé
+  (`navigator.webdriver`, agent « Headless ») ni depuis un écran typique des robots ; sinon rien
+  avant un premier geste (souris, toucher, molette, clavier), retenu pour l'onglet
+  (`sessionStorage`). Une visite fermée sans aucun geste n'est plus comptée : rupture de série
+  à signaler dans les notes de fréquentation.
+- Événements : `partage` (`ShareButtons.tsx`, attributs `data-umami-event`) et `lecture`
+  (`src/components/v3/ReadingTracker.tsx`, articles : 30 s de page visible ou trois quarts du
+  corps lus ; propriétés `declencheur` duree|defilement, `page`, `langue`).
+- Testé dans Chromium (Playwright, envois interceptés) : rien avant le geste, rien pour un
+  robot, page vue au geste, navigation côté client et rechargement suivis.
+
+## Pages projet (`/programmes/[slug]`), première : L.A.N.C.E.R.
+
+Page de présentation du projet PrEP injectable au Maroc, adaptée le 20/11/2026 de la
+maquette `Maquette_page_LANCER.html` au gabarit V3. Route générique
+`src/app/[locale]/programmes/[slug]/page.tsx` (le dossier vide `programmes/lancer/`
+est un reliquat sans effet).
+
+- **Contenu éditable dans WordPress** : mu-plugin `scripts/itpc-projets.php`
+  (modèle de page « Page projet (site) » déclaré par filtre, groupe ACF « Page
+  projet » en code, onglets, listes en champs FIXES numérotés comme
+  `itpc-home-v3.php`, ACF gratuit). Endpoints `GET /wp-json/itpc/v1/projet?slug=&lang=`
+  (une page WP par langue, slug de la page FR + traduction Polylang ; 404 si la
+  traduction manque) et `GET /wp-json/itpc/v1/projets` (slugs publiés, pour le sitemap).
+- **Repli** : `src/data/lancer.ts` (FR de la maquette, EN et AR = propositions non
+  validées) converti par `lancerContent(loc)` ; registre `FALLBACKS` dans
+  `src/lib/projet.ts`. `getProjet()` fusionne champ par champ : chaîne vide côté WP
+  → repli ; liste non vide côté WP → remplace celle du repli. Projet inconnu des
+  deux côtés ou slug invalide → 404. Un bloc sans contenu n'est pas rendu.
+- **Préremplissage** : `scripts/projet-seed-json.mjs` (Node 22.6+, strip-types)
+  produit `scripts/seed/projet-lancer.json` depuis le repli ; `scripts/seed-projet.php`
+  (WP-CLI) crée et relie les pages FR/EN/AR (slugs `lancer`, `lancer-en`, `lancer-ar`),
+  pose le modèle et remplit les champs vides (argument `ecraser` pour tout réécrire). Testé
+  sur un WordPress simulé : aller-retour identique dans les 3 langues, relance sans effet.
+- Cahier de saisie client : `scripts/cahier-de-saisie-projets.md`.
+- Déployé le 20/11/2026 sur wphead (racine WP : `/var/www/vhosts/itpcmena.org/httpdocs`, propriétaire `mnd_itpc_`, PHP-FPM `plesk-php84-fpm`) ; pages préremplies FR #31244, EN #31245, AR #31246 ; endpoint contrôlé identique au repli dans les 3 langues.
+- Hero `id="v3-hero"` (navbar sombre au-dessus). Sans serif partout ; en arabe,
+  eyebrows sans capitales ni interlettrage, titres sans `tracking-tight`. Grilles
+  adaptées au nombre d'éléments saisis (`factCols`, `stepCols`…).
+- **Accueil, version B (23/11/2026)** : `PROJET_A_LA_UNE = "lancer"` dans
+  `src/app/[locale]/page.tsx` ouvre l'accueil avec `ProjetUne`
+  (`src/components/v3/sections/ProjetUne.tsx` : bandeau de la page projet lu via
+  `getProjet`, donc modifiable dans WP, sans fil d'Ariane, bouton « Découvrir le
+  projet », porte `#v3-hero`, titre en h2, pas de RevealWrapper ; remonte sous la
+  navbar collante par `-mt-24` compensé en `pt-44 md:pt-48`, pour que le fond
+  sombre aille jusqu'en haut de page sans bande crème derrière le menu). Le hero habituel
+  passe en clair (`HERO_TONE.light`, sans `#v3-hero`, garde le h1), les tribunes
+  restent sombres. `PROJET_A_LA_UNE = null` rétablit le hero sombre en tête.
+  Simulations écartées (A avec filet, tribunes en clair) :
+  `ITPC/Site-itpcmena/travail/lancer-apercu/`.
+- Menu et cartes « Notre travail » non modifiés : l'accueil est le seul lien entrant.
